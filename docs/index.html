@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nexus-i18n</title><meta name="description" content="Núcleo de i18n diminuto y sin dependencias para las librerías NEXUS."><link rel="canonical" href="https://i18n.nexusdev.tech/">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#faf9fc;color:#1a1033}
+main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem}h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}p{margin:.5rem 0}
+ul{list-style:none;padding:0;margin:2rem 0}li{border:2px solid #1a1033;border-radius:12px;margin:0 0 1rem;background:#fff}
+li a{display:block;padding:1rem 1.25rem;color:inherit;text-decoration:none}li a:hover,li a:focus-visible{background:#f1eafe}
+b{font-size:1.15rem;color:#6d28d9}small{display:block;color:#574d70}a{color:#6d28d9}
+pre{background:#1a1033;color:#fff;padding:1rem;border-radius:10px;overflow-x:auto;font-size:.85rem}
+@media(prefers-color-scheme:dark){body{background:#120b24;color:#f4f1fa}li{background:#1a1033;border-color:#f4f1fa}li a:hover{background:#2a1b4d}b,a{color:#c4a8ff}small{color:#bdb3d6}}</style></head><body><main>
+<p><a href="https://libs.nexusdev.tech/">← Librerías NEXUS</a></p><h1>nexus-i18n</h1>
+<p>Claves anidadas, interpolación, plurales con <code>Intl.PluralRules</code>, idioma de respaldo y formatos <code>Intl</code>. Sin dependencias y sin DOM, ~1.1 KB gzip.</p>
+<h2>Instalación</h2><pre>npm i nexus-i18n</pre><h2>Uso</h2><pre>import { createI18n } from 'nexus-i18n'
+
+const i18n = createI18n({
+  lang: 'auto',
+  fallback: 'es',
+  messages: {
+    es: { dias: { one: '{n} día', other: '{n} días' } },
+    en: { dias: { one: '{n} day', other: '{n} days' } },
+  },
+})
+
+i18n.t('dias', { n: 3 })
+i18n.setLang('en')</pre>
+<p><a href="https://github.com/urieldomingezm/nexus-i18n#readme">Guía completa y código</a></p>
+</main></body></html>
